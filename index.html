@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayveda & Hypertension</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f9f4;
+    color: #333;
+}
+
+header {
+    background: #2e7d32;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #1b5e20;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.herb-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.herb-card {
+    background: white;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+
+footer {
+    background: #2e7d32;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>🌿 Ayurveda for Hypertension</h1>
+    <p>Natural Healing | Balanced Lifestyle | Personalized Care</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#management">Management</a>
+    <a href="#herbs">Herbs</a>
+    <a href="#bp">Check BP</a>
+</nav>
+
+<section id="about">
+    <h2>About Ayurveda</h2>
+    <p>
+        Ayurveda is an ancient Indian system of medicine focused on balancing
+        Vata, Pitta, and Kapha to maintain health and prevent disease.
+    </p>
+</section>
+
+<section id="management">
+    <h2>Hypertension Management</h2>
+    <p>
+        Ayurvedic hypertension management includes herbal remedies,
+        stress reduction, yoga, meditation, and dietary regulation.
+    </p>
+</section>
+
+<section id="herbs">
+    <h2>Important Herbs</h2>
+    <div class="herb-container">
+        <div class="herb-card">
+            <h3>Ashwagandha</h3>
+            <p>Helps reduce stress and cortisol levels.</p>
+        </div>
+        <div class="herb-card">
+            <h3>Arjuna</h3>
+            <p>Supports heart health and improves circulation.</p>
+        </div>
+        <div class="herb-card">
+            <h3>Sarpagandha</h3>
+            <p>Traditionally used to lower high blood pressure.</p>
+        </div>
+    </div>
+</section>
+
+<section id="bp">
+    <h2>Check Your Blood Pressure</h2>
+    <input type="number" id="systolic" placeholder="Systolic (e.g. 120)">
+    <input type="number" id="diastolic" placeholder="Diastolic (e.g. 80)">
+    <br>
+    <button onclick="checkBP()">Check</button>
+    <p id="result"></p>
+</section>
+
+<footer>
+    <p>© 2026 Ayurveda Hypertension Project | Designed by You 🌿</p>
+</footer>
+
+<script>
+function checkBP() {
+    let sys = document.getElementById("systolic").value;
+    let dia = document.getElementById("diastolic").value;
+    let result = document.getElementById("result");
+
+    if(sys == "" || dia == "") {
+        result.innerHTML = "Please enter both values.";
+        return;
+    }
+
+    if(sys < 90 || dia < 60) {
+        result.innerHTML = "Low Blood Pressure.";
+    } else if(sys < 120 && dia < 80) {
+        result.innerHTML = "Normal Blood Pressure ✅";
+    } else if(sys < 130 && dia < 80) {
+        result.innerHTML = "Elevated Blood Pressure ⚠";
+    } else if(sys < 140 || dia < 90) {
+        result.innerHTML = "Stage 1 Hypertension ⚠";
+    } else {
+        result.innerHTML = "Stage 2 Hypertension ❗ Consult Doctor.";
+    }
+}
+</script>
+
+</body>
+</html>
